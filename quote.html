@@ -45,39 +45,39 @@
       <fieldset>
         <legend>작업 종류</legend>
         <div class="kinds">
-          <label><input type="radio" name="작업종류" value="대형복사·도면출력" checked><span>대형복사·도면출력</span></label>
-          <label><input type="radio" name="작업종류" value="칼라출력"><span>칼라출력</span></label>
-          <label><input type="radio" name="작업종류" value="제본"><span>제본</span></label>
-          <label><input type="radio" name="작업종류" value="기타"><span>기타 문의</span></label>
+          <label><input type="radio" name="Work Type" value="대형복사·도면출력" checked><span>대형복사·도면출력</span></label>
+          <label><input type="radio" name="Work Type" value="칼라출력"><span>칼라출력</span></label>
+          <label><input type="radio" name="Work Type" value="제본"><span>제본</span></label>
+          <label><input type="radio" name="Work Type" value="기타"><span>기타 문의</span></label>
         </div>
       </fieldset>
 
       <div class="row">
         <label class="field">이름 / 기관명
-          <input type="text" name="이름_기관명" placeholder="예: 홍길동 / ○○과" required>
+          <input type="text" name="Name / Organization" placeholder="예: 홍길동 / ○○과" required>
         </label>
         <label class="field">연락처
-          <input type="tel" name="연락처" placeholder="010-0000-0000" required>
+          <input type="tel" name="Phone" placeholder="010-0000-0000" required>
         </label>
       </div>
       <label class="field">이메일 (견적 회신용, 선택)
-        <input type="email" name="email" placeholder="example@korea.kr">
+        <input type="email" name="Email" placeholder="example@korea.kr">
       </label>
       <div class="row">
         <label class="field">규격
-          <select name="규격">
+          <select name="Size">
             <option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option><option>기타 (요청 사항에 적어주세요)</option>
           </select>
         </label>
         <label class="field" style="flex-basis:140px">수량 (부)
-          <input type="number" name="수량" min="1" placeholder="10">
+          <input type="number" name="Quantity" min="1" placeholder="10">
         </label>
         <label class="field" style="flex-basis:180px">희망 납기
-          <input type="date" name="희망납기">
+          <input type="date" name="Due Date">
         </label>
       </div>
       <label class="field">요청 사항
-        <textarea name="요청사항" rows="5" placeholder="용지, 양면 여부, 제본 방식, 배송 주소 등"></textarea>
+        <textarea name="Message" rows="5" placeholder="용지, 양면 여부, 제본 방식, 배송 주소 등"></textarea>
       </label>
       <p class="note">파일은 <a href="mailto:[이메일 주소]">[이메일 주소]</a> 로 보내주세요. 메일 제목에 기관명·납기를 적어주시면 더 빨리 처리됩니다.</p>
       <label class="agree">
