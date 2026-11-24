@@ -36,11 +36,12 @@
     <!--
       견적 폼은 Web3Forms(무료)로 메일이 전송됩니다. (Access Key 적용됨)
     -->
-    <form class="form" id="quote-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="88120199-0afe-44f1-8141-362e97ab9a7f">
-      <input type="hidden" name="subject" value="[홈페이지] 새 견적 문의">
-      <input type="hidden" name="from_name" value="태림청사진 홈페이지">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <form class="form" id="quote-form" action="https://formsubmit.co/4ee03da00be9728f1f3bd63244f5356c" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="[홈페이지] 새 견적 문의">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://junyoungkim83.github.io/taelim/quote.html?sent=1">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
       <fieldset>
         <legend>작업 종류</legend>
@@ -61,7 +62,7 @@
         </label>
       </div>
       <label class="field">이메일 (견적 회신용, 선택)
-        <input type="email" name="Email" placeholder="example@korea.kr">
+        <input type="email" name="email" placeholder="example@korea.kr">
       </label>
       <div class="row">
         <label class="field">규격
@@ -76,10 +77,16 @@
           <input type="date" name="Due Date">
         </label>
       </div>
+      <label class="field">출력할 파일 첨부 (최대 5개, 합계 10MB까지)
+        <input type="file" name="attachment" id="quote-files" multiple accept=".pdf,.dwg,.dxf,.hwp,.hwpx,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.zip">
+      </label>
+      <label class="field">대용량 파일 링크 (10MB 초과 시, 선택)
+        <input type="url" name="File Link" placeholder="구글드라이브·네이버 MYBOX·웹하드 공유 링크">
+      </label>
       <label class="field">요청 사항
         <textarea name="Message" rows="5" placeholder="용지, 양면 여부, 제본 방식, 배송 주소 등"></textarea>
       </label>
-      <p class="note">파일은 <a href="mailto:[이메일 주소]">[이메일 주소]</a> 로 보내주세요. 메일 제목에 기관명·납기를 적어주시면 더 빨리 처리됩니다.</p>
+      <p class="note">10MB가 넘는 도면 파일은 위 칸에 공유 링크를 붙여 넣거나 <a href="mailto:[이메일 주소]">[이메일 주소]</a> 로 보내주세요.</p>
       <label class="agree">
         <input type="checkbox" required>
         <span>개인정보 수집·이용에 동의합니다. (수집 항목: 이름·연락처·이메일 / 목적: 견적 회신 / 보유 기간: [보유 기간]) <a href="privacy.html">자세히</a></span>
@@ -143,25 +150,45 @@
 </footer>
 
 <script>
-  // 페이지 이동 없이 전송하고 결과 메시지 표시
+(() => {
+  // 첨부 파일 용량 확인(합계 10MB) 후 전송, 전송 완료 후 돌아오면 안내 메시지 표시
   const form = document.getElementById('quote-form');
   const msg = document.getElementById('form-msg');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    msg.textContent = '보내는 중입니다...';
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      const data = await res.json();
-      if (data.success) {
-        msg.textContent = '접수되었습니다. 확인 후 연락드리겠습니다.';
-        form.reset();
-      } else {
-        msg.textContent = '전송에 실패했습니다. 전화나 이메일로 문의해 주세요.';
-      }
-    } catch (err) {
-      msg.textContent = '전송에 실패했습니다. 전화나 이메일로 문의해 주세요.';
+  const files = document.getElementById('quote-files');
+  const LIMIT = 10 * 1024 * 1024;
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    msg.textContent = '접수되었습니다. 확인 후 연락드리겠습니다.';
+    form.scrollIntoView({ block: 'end' });
+  }
+  form.addEventListener('submit', (e) => {
+    const total = [...files.files].reduce((sum, f) => sum + f.size, 0);
+    if (total > LIMIT) {
+      e.preventDefault();
+      msg.textContent = '첨부 파일이 10MB를 넘습니다(' + (total / 1048576).toFixed(1) + 'MB). 공유 링크 칸을 이용하거나 이메일로 보내주세요.';
+      return;
     }
+    // 여러 파일을 각각 별도 항목으로 나눠 보내야 메일에 모두 첨부됨
+    const picked = [...files.files];
+    if (picked.length > 1) {
+      if (picked.length > 5) {
+        e.preventDefault();
+        msg.textContent = '파일은 한 번에 5개까지 보낼 수 있습니다. 압축(zip)해서 보내주세요.';
+        return;
+      }
+      form.querySelectorAll('.split-file').forEach(el => el.remove());
+      picked.forEach((f, i) => {
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        const inp = document.createElement('input');
+        inp.type = 'file'; inp.name = 'attachment' + (i + 1); inp.className = 'split-file'; inp.hidden = true;
+        inp.files = dt.files;
+        form.appendChild(inp);
+      });
+      files.removeAttribute('name');
+    }
+    msg.textContent = '보내는 중입니다... 파일이 크면 시간이 조금 걸릴 수 있습니다.';
   });
+})();
 </script>
 </body>
 </html>
