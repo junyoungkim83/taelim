@@ -101,6 +101,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .scene svg{width:100%;height:100%;display:block}
 .scene.photo{background:#FFFFFF;display:flex;align-items:center;justify-content:center}
 .scene.photo img{display:block;width:auto;height:auto;max-width:88%;max-height:86%;object-fit:contain}
+.scene.photo.cover img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
 .scanbar{position:absolute;left:0;right:0;height:3px;background:var(--yellow);top:0;z-index:2;opacity:0;box-shadow:0 0 18px var(--yellow)}
 .scanbar.run{animation:scan 1.25s var(--ease) forwards}
 @keyframes scan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
@@ -309,8 +310,8 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(56px,7vw,96px)
           <div class="scanbar" id="scanbar" aria-hidden="true"></div>
 
           <!-- 1 대형 도면 -->
-          <div class="scene on photo" role="group" aria-roledescription="slide" aria-label="대형 도면 출력">
-            <img src="images/hero-plotter.jpg" width="894" height="530" alt="HP 대형 플로터에서 대형 출력물이 나오는 모습">
+          <div class="scene on photo cover" role="group" aria-roledescription="slide" aria-label="대형 도면 출력">
+            <img src="images/hero-ink.jpg" width="1800" height="1200" alt="잉크 카트리지가 장착된 출력기 내부">
           </div>
 
           <!-- 2 칼라 출력 -->
@@ -319,21 +320,8 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(56px,7vw,96px)
           </div>
 
           <!-- 3 제본 -->
-          <div class="scene" role="group" aria-roledescription="slide" aria-label="보고서 제본">
-            <svg viewBox="0 0 1600 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="1600" height="820" fill="#DDE3EA"/>
-              <g transform="translate(360 470)"><rect width="520" height="70" fill="#fff"/><rect y="70" width="520" height="12" fill="#C9CED6"/><rect width="520" height="18" fill="#1F4E8C"/></g>
-              <g transform="translate(380 400)"><rect width="500" height="70" fill="#fff"/><rect width="500" height="18" fill="#15171B"/></g>
-              <g transform="translate(350 330)"><rect width="540" height="70" fill="#fff"/><rect width="540" height="18" fill="#F4C430"/></g>
-              <g transform="translate(980 170)">
-                <rect width="380" height="520" fill="#fff"/><rect x="0" y="0" width="380" height="520" fill="none" stroke="#C9CED6"/>
-                <rect x="60" y="80" width="260" height="34" fill="#15171B"/><rect x="60" y="130" width="180" height="16" fill="#9AA0A8"/>
-                <rect x="60" y="380" width="120" height="10" fill="#1F4E8C"/>
-                <g fill="none" stroke="#5C6169" stroke-width="5">
-                  <path d="M-14 40a14 14 0 0 1 28 0"/><path d="M-14 80a14 14 0 0 1 28 0"/><path d="M-14 120a14 14 0 0 1 28 0"/><path d="M-14 160a14 14 0 0 1 28 0"/><path d="M-14 200a14 14 0 0 1 28 0"/><path d="M-14 240a14 14 0 0 1 28 0"/><path d="M-14 280a14 14 0 0 1 28 0"/><path d="M-14 320a14 14 0 0 1 28 0"/><path d="M-14 360a14 14 0 0 1 28 0"/><path d="M-14 400a14 14 0 0 1 28 0"/><path d="M-14 440a14 14 0 0 1 28 0"/><path d="M-14 480a14 14 0 0 1 28 0"/>
-                </g>
-              </g>
-            </svg>
+          <div class="scene photo cover" role="group" aria-roledescription="slide" aria-label="보고서 제본">
+            <img src="images/hero-binding.jpg" width="1400" height="1155" alt="제본된 책자 여러 권이 쌓여 있는 모습" loading="lazy">
           </div>
 
           <!-- 4 스캔 -->
