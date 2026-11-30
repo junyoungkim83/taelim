@@ -310,12 +310,12 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(56px,7vw,96px)
           <div class="scanbar" id="scanbar" aria-hidden="true"></div>
 
           <!-- 1 대형 도면 -->
-          <div class="scene on photo cover" role="group" aria-roledescription="slide" aria-label="대형 도면 출력">
+          <div class="scene on photo cover" role="group" aria-roledescription="slide" aria-label="도면·칼라 출력">
             <img src="images/hero-ink.jpg" width="1800" height="1200" alt="잉크 카트리지가 장착된 출력기 내부">
           </div>
 
           <!-- 2 칼라 출력 -->
-          <div class="scene photo" role="group" aria-roledescription="slide" aria-label="칼라 출력">
+          <div class="scene photo" role="group" aria-roledescription="slide" aria-label="디지털 인쇄">
             <img src="images/hero-press.jpg" width="1800" height="901" alt="코니카미놀타 AccurioPress 디지털 인쇄기" loading="lazy">
           </div>
 
@@ -331,7 +331,7 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(56px,7vw,96px)
         </div>
       </div>
       <div class="caption">
-        <p class="cap-text" aria-live="polite"><span class="n" id="cap-n">N°1</span><span id="cap-t">대형 도면 출력, A0까지</span></p>
+        <p class="cap-text" aria-live="polite"><span class="n" id="cap-n">N°1</span><span id="cap-t">도면·칼라 출력, A0까지</span></p>
         <div class="cap-ctrl">
           <button class="icon-btn" id="prev" aria-label="이전 작업"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 3 5 9l6 6"/></svg></button>
           <span class="count" id="count">1 / 4</span>
@@ -501,7 +501,7 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(56px,7vw,96px)
 
   /* 히어로 슬라이드 */
   var scenes=[].slice.call(document.querySelectorAll('.scene')),cur=0,timer=null,paused=false;
-  var caps=['대형 도면 출력, A0까지','칼라 출력, 보고서와 제안서','제본, 무선·스프링·중철','대형 스캔, 종이 도면을 PDF로'];
+  var caps=['도면·칼라 출력, A0까지','디지털 인쇄, 보고서와 제안서','제본, 무선·스프링·중철','대형 스캔, 종이 도면을 PDF로'];
   var bar=document.getElementById('scanbar'),prog=document.getElementById('prog');
   function show(i){
     i=(i+scenes.length)%scenes.length;if(i===cur)return;
