@@ -47,19 +47,19 @@
       <fieldset>
         <legend>작업 종류</legend>
         <div class="kinds">
-          <label><input type="radio" name="Work Type" value="대형복사·도면출력" checked><span>대형복사·도면출력</span></label>
-          <label><input type="radio" name="Work Type" value="칼라출력"><span>칼라출력</span></label>
-          <label><input type="radio" name="Work Type" value="제본"><span>제본</span></label>
-          <label><input type="radio" name="Work Type" value="기타"><span>기타 문의</span></label>
+          <label><input type="radio" name="작업종류" value="대형복사·도면출력" checked><span>대형복사·도면출력</span></label>
+          <label><input type="radio" name="작업종류" value="칼라출력"><span>칼라출력</span></label>
+          <label><input type="radio" name="작업종류" value="제본"><span>제본</span></label>
+          <label><input type="radio" name="작업종류" value="기타"><span>기타 문의</span></label>
         </div>
       </fieldset>
 
       <div class="row">
         <label class="field">이름 / 기관명
-          <input type="text" name="Name / Organization" placeholder="예: 홍길동 / ○○과" required>
+          <input type="text" name="이름·기관명" placeholder="예: 홍길동 / ○○과" required>
         </label>
         <label class="field">연락처
-          <input type="tel" name="Phone" placeholder="010-0000-0000" required>
+          <input type="tel" name="연락처" placeholder="010-0000-0000" required>
         </label>
       </div>
       <label class="field">이메일 (견적 회신용, 선택)
@@ -67,25 +67,25 @@
       </label>
       <div class="row">
         <label class="field">규격
-          <select name="Size">
+          <select name="규격">
             <option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option><option>기타 (요청 사항에 적어주세요)</option>
           </select>
         </label>
         <label class="field" style="flex-basis:140px">수량 (부)
-          <input type="number" name="Quantity" min="1" placeholder="10">
+          <input type="number" name="부수" min="1" placeholder="10">
         </label>
         <label class="field" style="flex-basis:180px">희망 납기
-          <input type="date" name="Due Date">
+          <input type="date" name="희망납기일">
         </label>
       </div>
       <label class="field">출력할 파일 첨부 (최대 5개, 합계 10MB까지)
         <input type="file" name="attachment" id="quote-files" multiple accept=".pdf,.dwg,.dxf,.hwp,.hwpx,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.zip">
       </label>
       <label class="field">대용량 파일 링크 (10MB 초과 시, 선택)
-        <input type="url" name="File Link" placeholder="구글드라이브·네이버 MYBOX·웹하드 공유 링크">
+        <input type="url" name="파일공유링크" placeholder="구글드라이브·네이버 MYBOX·웹하드 공유 링크">
       </label>
       <label class="field">요청 사항
-        <textarea name="Message" rows="5" placeholder="용지, 양면 여부, 제본 방식, 배송 주소 등"></textarea>
+        <textarea name="요청사항" rows="5" placeholder="용지, 양면 여부, 제본 방식, 배송 주소 등"></textarea>
       </label>
       <p class="note">10MB가 넘는 도면 파일은 위 칸에 공유 링크를 붙여 넣어 주세요.</p>
       <label class="agree">
