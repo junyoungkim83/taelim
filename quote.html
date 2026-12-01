@@ -162,6 +162,7 @@
   const minD = new Date(); minD.setDate(minD.getDate() + 2);
   const pad = n => String(n).padStart(2, '0');
   due.min = minD.getFullYear() + '-' + pad(minD.getMonth() + 1) + '-' + pad(minD.getDate());
+  if (!due.value) due.value = due.min;  // 기본값: 오늘 기준 2일 뒤
 
   // 흑백출력·칼라출력을 고르면 단면/양면 선택 칸을 보여 줌 (숨겨져 있을 때는 메일에 안 들어감)
   const sidesBox = document.getElementById('sides-box');
