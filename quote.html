@@ -45,13 +45,15 @@
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
       <fieldset>
-        <legend>작업 종류</legend>
-        <div class="kinds">
-          <label><input type="radio" name="작업종류" value="대형복사·도면출력" checked><span>대형복사·도면출력</span></label>
-          <label><input type="radio" name="작업종류" value="칼라출력"><span>칼라출력</span></label>
-          <label><input type="radio" name="작업종류" value="제본"><span>제본</span></label>
-          <label><input type="radio" name="작업종류" value="기타"><span>기타 문의</span></label>
+        <legend>작업 종류 <small style="font-weight:500;color:#6B7280">(여러 개 선택 가능)</small></legend>
+        <div class="kinds" id="kinds">
+          <label><input type="checkbox" value="대형복사·도면출력" checked><span>대형복사·도면출력</span></label>
+          <label><input type="checkbox" value="흑백출력"><span>흑백출력</span></label>
+          <label><input type="checkbox" value="칼라출력"><span>칼라출력</span></label>
+          <label><input type="checkbox" value="제본"><span>제본</span></label>
+          <label><input type="checkbox" value="기타"><span>기타 문의</span></label>
         </div>
+        <input type="hidden" name="작업종류" id="kinds-value">
       </fieldset>
 
       <div class="row">
@@ -157,6 +159,15 @@
     form.scrollIntoView({ block: 'end' });
   }
   form.addEventListener('submit', (e) => {
+    // 선택한 작업 종류를 한 칸으로 모아 메일에 '흑백출력, 제본'처럼 표시
+    const kinds = [...document.querySelectorAll('#kinds input:checked')].map(el => el.value);
+    if (!kinds.length) {
+      e.preventDefault();
+      msg.textContent = '작업 종류를 하나 이상 선택해 주세요.';
+      document.querySelector('#kinds input').focus();
+      return;
+    }
+    document.getElementById('kinds-value').value = kinds.join(', ');
     const total = [...files.files].reduce((sum, f) => sum + f.size, 0);
     if (total > LIMIT) {
       e.preventDefault();
@@ -184,7 +195,7 @@
     }
     // 메일 제목을 문의마다 다르게(이름·작업·접수시각) 만들어 Gmail에서 한 대화로 묶이지 않게 함
     const who = (form.querySelector('[name="이름·기관명"]').value || '').trim();
-    const work = (form.querySelector('[name="작업종류"]:checked') || {}).value || '';
+    const work = document.getElementById('kinds-value').value;
     const d = new Date(), p2 = n => String(n).padStart(2, '0');
     const when = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     document.getElementById('quote-subject').value = '[견적] ' + [who, work, when].filter(Boolean).join(' · ');
