@@ -56,6 +56,14 @@
         <input type="hidden" name="작업종류" id="kinds-value">
       </fieldset>
 
+      <fieldset id="sides-box" hidden>
+        <legend>인쇄 면 <small style="font-weight:500;color:#6B7280">(흑백·칼라 출력)</small></legend>
+        <div class="kinds">
+          <label><input type="radio" name="인쇄면" value="단면" checked disabled><span>단면 인쇄</span></label>
+          <label><input type="radio" name="인쇄면" value="양면" disabled><span>양면 인쇄</span></label>
+        </div>
+      </fieldset>
+
       <div class="row">
         <label class="field">이름 / 기관명
           <input type="text" name="이름·기관명" placeholder="예: 홍길동 / ○○과" required>
@@ -158,6 +166,16 @@
     msg.textContent = '접수되었습니다. 확인 후 연락드리겠습니다.';
     form.scrollIntoView({ block: 'end' });
   }
+  // 흑백출력·칼라출력을 고르면 단면/양면 선택 칸을 보여 줌 (숨겨져 있을 때는 메일에 안 들어감)
+  const sidesBox = document.getElementById('sides-box');
+  const syncSides = () => {
+    const need = [...document.querySelectorAll('#kinds input:checked')].some(el => el.value === '흑백출력' || el.value === '칼라출력');
+    sidesBox.hidden = !need;
+    sidesBox.querySelectorAll('input').forEach(el => { el.disabled = !need; });
+  };
+  document.querySelectorAll('#kinds input').forEach(el => el.addEventListener('change', syncSides));
+  syncSides();
+
   form.addEventListener('submit', (e) => {
     // 선택한 작업 종류를 한 칸으로 모아 메일에 '흑백출력, 제본'처럼 표시
     const kinds = [...document.querySelectorAll('#kinds input:checked')].map(el => el.value);
