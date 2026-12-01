@@ -63,6 +63,14 @@
         </div>
       </fieldset>
 
+      <fieldset id="bind-box" hidden>
+        <legend>제본 방식</legend>
+        <div class="kinds">
+          <label><input type="radio" name="제본방식" value="무선 제본" checked disabled><span>무선 제본</span></label>
+          <label><input type="radio" name="제본방식" value="스프링 제본" disabled><span>스프링 제본</span></label>
+        </div>
+      </fieldset>
+
       <div class="row">
         <label class="field">이름 / 기관명
           <input type="text" name="이름·기관명" placeholder="예: 홍길동 / ○○과" required>
@@ -73,6 +81,9 @@
       </div>
       <label class="field">이메일 (견적 회신용, 선택)
         <input type="email" name="email" placeholder="example@korea.kr">
+      </label>
+      <label class="field">배송 주소 (배송을 원하시면 적어 주세요, 선택)
+        <input type="text" name="배송주소" autocomplete="street-address" placeholder="예: 대전 서구 둔산로 100, ○○청 3층 ○○과 (방문 수령 시 비워 두세요)">
       </label>
       <div class="row">
         <label class="field">규격
@@ -97,7 +108,7 @@
       </label>
       <label class="agree">
         <input type="checkbox" required>
-        <span>개인정보 수집·이용에 동의합니다. (수집 항목: 이름·연락처·이메일 / 목적: 견적 회신 / 보유 기간: [보유 기간]) <a href="privacy.html">자세히</a></span>
+        <span>개인정보 수집·이용에 동의합니다. (수집 항목: 이름·연락처·이메일·배송 주소 / 목적: 견적 회신 / 보유 기간: [보유 기간]) <a href="privacy.html">자세히</a></span>
       </label>
       <button class="btn btn-accent" type="submit">견적 요청 보내기</button>
       <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
@@ -154,10 +165,13 @@
 
   // 흑백출력·칼라출력을 고르면 단면/양면 선택 칸을 보여 줌 (숨겨져 있을 때는 메일에 안 들어감)
   const sidesBox = document.getElementById('sides-box');
+  const bindBox = document.getElementById('bind-box');
+  const toggle = (box, on) => { box.hidden = !on; box.querySelectorAll('input').forEach(el => { el.disabled = !on; }); };
+  // 흑백·칼라출력 → 단면/양면, 제본 → 무선/스프링 선택 칸 표시 (숨겨진 칸은 메일에 안 들어감)
   const syncSides = () => {
-    const need = [...document.querySelectorAll('#kinds input:checked')].some(el => el.value === '흑백출력' || el.value === '칼라출력');
-    sidesBox.hidden = !need;
-    sidesBox.querySelectorAll('input').forEach(el => { el.disabled = !need; });
+    const picked = [...document.querySelectorAll('#kinds input:checked')].map(el => el.value);
+    toggle(sidesBox, picked.includes('흑백출력') || picked.includes('칼라출력'));
+    toggle(bindBox, picked.includes('제본'));
   };
   document.querySelectorAll('#kinds input').forEach(el => el.addEventListener('change', syncSides));
   syncSides();
