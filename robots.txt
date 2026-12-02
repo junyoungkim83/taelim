@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.taelim-blue.com/sitemap.xml
+Sitemap: https://junyoungkim83.github.io/taelim/sitemap.xml
